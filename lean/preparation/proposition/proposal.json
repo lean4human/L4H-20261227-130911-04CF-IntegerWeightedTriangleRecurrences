@@ -1,0 +1,123 @@
+{
+  "clauses": [
+    {
+      "excerpt": "arbitrary function with integer values",
+      "id": "weights",
+      "lean_fragment": "(f : ℕ → ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$T(n,k)$",
+      "id": "array",
+      "lean_fragment": "(T : ℕ → ℕ → ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "T(n,n) = 1",
+      "id": "diagonal",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n → T n n = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sum\\limits_{j=2}^{n-k+1}",
+      "id": "limits",
+      "lean_fragment": "Finset.Icc 2 (n - k + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\binom{-k}{j}",
+      "id": "negative",
+      "lean_fragment": "Ring.choose (-(k : ℤ)) j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "T(n, k+j-1)",
+      "id": "row",
+      "lean_fragment": "T n (k + j - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\binom{n}{j}",
+      "id": "ordinary",
+      "lean_fragment": "Nat.choose n j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "T(n-j+1, k)",
+      "id": "column",
+      "lean_fragment": "T (n - j + 1) k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(-1)^j",
+      "id": "sign",
+      "lean_fragment": "(-1 : ℤ) ^ j",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d25a37c32dcab41e845f8fec60dff0f3823aa1c4",
+  "reading": {
+    "en": {
+      "contribution": "The first sum runs along one row and uses a negative upper index. The proposed sum runs up one column and uses the row number as the upper index. Do the two rules agree for every choice of integer weights?",
+      "credit": "user231922 proposed the conjecture and supplied the PARI program. Nulhomologous asked for the index range. The author confirmed that the array is triangular with positive row and column indices.",
+      "motivation": "One input weight can change while all the others stay fixed. The code in the question tests weights tied to powers of a single variable. Does the same relation survive independent changes?",
+      "statement": "Let $f$ be any integer-valued function on the positive integers. Define $T(n,k)$ for integers $1\\le k\\le n$ by $T(n,n)=1$ and, when $k<n$,\n$$T(n,k)=\\sum_{j=2}^{n-k+1}f(j)\\binom{-k}{j}T(n,k+j-1).$$\nHere $\\binom{-k}{j}=(-1)^j\\binom{k+j-1}{j}$.\nIs it true that for every $1\\le k<n$ the same array satisfies\n$$T(n,k)=\\sum_{j=2}^{n-k+1} f(j)\\binom{n}{j}T(n-j+1,k)(-1)^j.$$",
+      "title": "Two recurrences for a triangle with arbitrary integer weights"
+    },
+    "zh": {
+      "contribution": "第一种求和沿同一行进行，二项式系数的上标为负数。第二种沿同一列向上求和，上标为行号。任意选取整数权重时，两条规则都给出相同的值吗？",
+      "credit": "user231922 提出猜想并提供 PARI 程序。Nulhomologous 询问下标范围后，原作者确认数组为三角形，行列下标都从一开始。",
+      "motivation": "原帖程序用同一变量的各次幂作权重。只改一个权重而固定其余权重时，两条规则还会一致吗？",
+      "statement": "任取正整数集上的整值函数 $f$。对整数 $1\\le k\\le n$ 定义 $T(n,k)$。取 $T(n,n)=1$，当 $k<n$ 时令\n$$T(n,k)=\\sum_{j=2}^{n-k+1}f(j)\\binom{-k}{j}T(n,k+j-1).$$\n其中 $\\binom{-k}{j}=(-1)^j\\binom{k+j-1}{j}$。\n是否对所有 $1\\le k<n$，同一数组都满足下式？\n$$T(n,k)=\\sum_{j=2}^{n-k+1} f(j)\\binom{n}{j}T(n-j+1,k)(-1)^j.$$",
+      "title": "任意整数权重下三角数组的两种二项式递推"
+    }
+  },
+  "repository": "lean4human/L4H-20261227-130911-04CF-IntegerWeightedTriangleRecurrences",
+  "review_scope": {
+    "boundary_cases": "The diagonal is assigned one separately. The formulas are only imposed strictly below it. When the row exceeds the column by one, the only summation index is two. No value of the weights below two occurs.",
+    "correspondence": {
+      "conclusion": "The second recurrence holds throughout the same strict triangle and uses the same array.",
+      "correspondence": "The first upper index is negated in the integers. The falling product at negative k consists of j negative factors with absolute values from k through k plus j minus one. Dividing by the factorial gives the signed ordinary binomial in the statement. The other upper index is a natural row number. The summation index is at most the row minus the column plus one and hence at most the row. The shifted row therefore stays at least the column and no subtraction truncates. For each fixed row the first rule determines a unique restriction to valid indices. Quantification over all extensions introduces no extra condition on the weights.",
+      "definitions": "The row and column indices are positive integers with column at most row. The weights and all array entries are integers. Both sums include their two limits.",
+      "hypotheses": "A single total integer array agrees with the diagonal and first recurrence throughout the stated triangle. Values of the weight function at zero and values of the array outside the triangle are immaterial.",
+      "reviewer": "site-review-xjCa1oynJoHHiox7WgVJtKzHPkXlffWFLNNQtdXHcok",
+      "scope": "The diagonal is assigned one separately. The formulas are only imposed strictly below it. When the row exceeds the column by one, the only summation index is two. No value of the weights below two occurs.",
+      "source_statement": "Let $f$ be any integer-valued function on the positive integers. Define $T(n,k)$ for integers $1\\le k\\le n$ by $T(n,n)=1$ and, when $k<n$,\n$$T(n,k)=\\sum_{j=2}^{n-k+1}f(j)\\binom{-k}{j}T(n,k+j-1).$$\nHere $\\binom{-k}{j}=(-1)^j\\binom{k+j-1}{j}$.\nIs it true that for every $1\\le k<n$ the same array satisfies\n$$T(n,k)=\\sum_{j=2}^{n-k+1} f(j)\\binom{n}{j}T(n-j+1,k)(-1)^j.$$"
+    },
+    "dependencies": "Finite closed intervals of natural numbers, ordinary and generalized binomial coefficients and integer arithmetic.",
+    "domains": "The row and column indices are positive integers with column at most row. The weights and all array entries are integers. Both sums include their two limits.",
+    "nonvacuity": "For every choice of weights each row can be filled from right to left, since every recursive call stays in that row and increases the column. Extending by arbitrary values off the triangle gives a total array satisfying the hypothesis.",
+    "preparer": "site-publication-d25a37c32dcab41e845f8fec60dff0f3823aa1c4",
+    "reviewer": "site-review-xjCa1oynJoHHiox7WgVJtKzHPkXlffWFLNNQtdXHcok",
+    "source_sha256": "1bd248e402d9cf211834eca93c782919efcd1a3815890d81f2573478d7a62ccb",
+    "target_digest": "24324fd123d917303d8af4091ef2228aefa54b7f42eb6e050cab43eeeca54284"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "user231922"
+    ],
+    "locator": "MathOverflow question 488560, first revision, the opening list and both displays through the repeated diagonal value. Comment 1274033 confirms the triangular range.",
+    "path": "README.md",
+    "prior_credit": "user231922 proposed the conjecture and supplied the PARI program. Nulhomologous asked for the index range. The author confirmed that the array is triangular with positive row and column indices.",
+    "revision": "d25a37c32dcab41e845f8fec60dff0f3823aa1c4",
+    "sha256": "1bd248e402d9cf211834eca93c782919efcd1a3815890d81f2573478d7a62ccb"
+  },
+  "source_digest": "1bd248e402d9cf211834eca93c782919efcd1a3815890d81f2573478d7a62ccb",
+  "sources": {
+    "README.md": {
+      "sha256": "1bd248e402d9cf211834eca93c782919efcd1a3815890d81f2573478d7a62ccb"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.Binomial\nimport Mathlib.Algebra.BigOperators.Group.Finset.Basic\nimport Mathlib.Order.Interval.Finset.Nat\n\ndef weightedTriangleRows (f : ℕ → ℤ) (T : ℕ → ℕ → ℤ) : Prop :=\n  (∀ n : ℕ, 1 ≤ n → T n n = 1) ∧\n  ∀ n k : ℕ, 1 ≤ k → k < n →\n    T n k = ∑ j ∈ Finset.Icc 2 (n - k + 1),\n      f j * Ring.choose (-(k : ℤ)) j * T n (k + j - 1)\n\ndef wishpool_target_prop : Prop :=\n  ∀ (f : ℕ → ℤ) (T : ℕ → ℕ → ℤ), weightedTriangleRows f T →\n    ∀ n k : ℕ, 1 ≤ k → k < n →\n      T n k = ∑ j ∈ Finset.Icc 2 (n - k + 1),\n        f j * (Nat.choose n j : ℤ) * T (n - j + 1) k * (-1 : ℤ) ^ j\n",
+    "state": "preparing",
+    "target_digest": "24324fd123d917303d8af4091ef2228aefa54b7f42eb6e050cab43eeeca54284"
+  },
+  "target_id": "proposition"
+}
