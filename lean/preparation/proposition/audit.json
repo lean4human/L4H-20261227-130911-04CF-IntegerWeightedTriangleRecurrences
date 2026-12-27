@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both sums start at two, so extending the source function by a value at zero changes nothing.",
+      "clause": "weights",
+      "conclusion": "The two recurrences refer to the same function and retain the same coefficient at each j.",
+      "definitions": "The Lean weight term f j is the source coefficient indexed by the summand.",
+      "dependencies": "The finite sums are taken in the integers, with multiplication by the weight at each index.",
+      "hypotheses": "There is no sign, growth or multiplicativity hypothesis on the weights.",
+      "nonvacuity": "The function with f(2) = 2 and f(3) = -3 is a legitimate test.",
+      "quantifiers": "The outer binder permits every integer-valued function of a natural index.",
+      "scope_and_credit": "The arbitrary weights are from the first source bullet and strictly include the polynomial example.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first source row has only its diagonal. There is no constraint on k equal to zero.",
+      "clause": "array",
+      "conclusion": "The conclusion imposes the column recurrence on that same T, so it cannot choose a different array.",
+      "definitions": "The Lean function T n k names the entry in row n and column k.",
+      "dependencies": "For a legal summand the index k plus j minus one exceeds k and remains at most n.",
+      "hypotheses": "The antecedent demands the prescribed diagonal and the descending row recurrence on the triangle.",
+      "nonvacuity": "Each fixed row is constructed starting at its diagonal and recursively filling smaller positive columns.",
+      "quantifiers": "The target quantifies over every array on natural row and column indices satisfying the first recurrence.",
+      "scope_and_credit": "The triangular range is confirmed by the questioner's comment 1274033.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n equal to one the sole source entry is T(1,1) equal to one.",
+      "clause": "diagonal",
+      "conclusion": "The same diagonal is assumed for the target array and is still the diagonal in the claimed column formula.",
+      "definitions": "The value is the integer one, independent of the value of any weight.",
+      "dependencies": "The row and column recursions both depend on this initial condition.",
+      "hypotheses": "The off-diagonal clauses require k less than n and therefore do not overwrite the given diagonal.",
+      "nonvacuity": "For the zero weight function, set the complete positive diagonal to one and all off-diagonal entries to zero.",
+      "quantifiers": "The diagonal clause runs over every positive integer n.",
+      "scope_and_credit": "Both of the original displayed recurrences explicitly specify the same diagonal.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For adjacent indices n equals k plus one and the only summand is j equal to two.",
+      "clause": "limits",
+      "conclusion": "The target changes the argument of T in the new sum and keeps the original limits.",
+      "definitions": "Finset.Icc includes two and n minus k plus one on natural indices.",
+      "dependencies": "With k<n, the natural subtraction in the endpoint agrees with ordinary integer subtraction.",
+      "hypotheses": "The guards guarantee that n is strictly larger than k, so this interval is nonempty.",
+      "nonvacuity": "At n=5 and k=1 the allowed j are 2, 3, 4 and 5; the replay uses all four.",
+      "quantifiers": "Each of the two sums quantifies over the same finite inclusive interval of j.",
+      "scope_and_credit": "Both source displays give the range from two through n minus k plus one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k=1 and j=3, the generalized binomial is minus one, as given by the negative-index identity.",
+      "clause": "negative",
+      "conclusion": "It is equivalent to the positive binomial with upper index k plus j minus one and sign parity j.",
+      "definitions": "Ring.choose at integer argument minus k is the generalized binomial coefficient.",
+      "dependencies": "The generalized binomial and the negative-argument identity are provided by Mathlib RingTheory.Binomial.",
+      "hypotheses": "The argument is the negative of a positive column number, so it is formed in the integers.",
+      "nonvacuity": "For k=2 and j=2 the coefficient is three and appears in the 3,2 entry.",
+      "quantifiers": "The negative binomial is invoked for each legal k and each j in the assumed recurrence.",
+      "scope_and_credit": "The source has a negative upper index in the first displayed formula only.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The last summand reaches column n and multiplies by the diagonal value one.",
+      "clause": "row",
+      "conclusion": "This permits the first formula to determine the row downward from the diagonal.",
+      "definitions": "The new column is k plus j minus one, implemented by natural arithmetic.",
+      "dependencies": "The order of the row variables and the endpoint guard make the natural subtraction exact.",
+      "hypotheses": "The finite interval implies that the new column is strictly above k and at most n.",
+      "nonvacuity": "At n=5, k=2, j=3, the input is T(5,4) and lies in the triangle.",
+      "quantifiers": "For each eligible j the first formula evaluates one entry of the same row n.",
+      "scope_and_credit": "The direction of this shift is explicitly shown in the first original display.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=2 and k=1, j=2 gives choose(2,2) equal to one.",
+      "clause": "ordinary",
+      "conclusion": "The conjectured binomial has upper index n and is paired with a separate parity factor.",
+      "definitions": "Nat.choose n j is cast to the integers before it is multiplied by the other factors.",
+      "dependencies": "The ordinary natural binomial agrees with the integer generalized coefficient at nonnegative input.",
+      "hypotheses": "The bound on j and the constraint k at least one imply that j is at most the row n.",
+      "nonvacuity": "At n=5 and j=3, this coefficient is ten, with the minus sign supplied separately.",
+      "quantifiers": "The conclusion uses one ordinary binomial coefficient for each permitted summand.",
+      "scope_and_credit": "The upper index n occurs in the second original display and is retained.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The largest j gives precisely T(k,k), including when the only summand is j equal to two.",
+      "clause": "column",
+      "conclusion": "This is a column recurrence using previous rows instead of new columns of the same row.",
+      "definitions": "The new row is n minus j plus one, expressed by natural subtraction followed by addition.",
+      "dependencies": "Because j is at most n, no truncation at zero changes the intended row arithmetic.",
+      "hypotheses": "The legal range gives k at most the new row and the new row strictly less than n.",
+      "nonvacuity": "At n=5, k=2, j=3 the term reads T(3,2), which the test evaluates.",
+      "quantifiers": "For each j in the conclusion the shifted entry uses the original column k.",
+      "scope_and_credit": "The source writes n minus j plus one as the first argument in the second recurrence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first possible j is two and contributes positive sign. An odd third index contributes negative sign.",
+      "clause": "sign",
+      "conclusion": "Keeping the factor separate exactly corresponds to replacing the negative binomial by an ordinary one.",
+      "definitions": "The term is a power of the integer minus one with natural exponent j.",
+      "dependencies": "The binomial identity uses the same parity factor and multiplication takes place in the integers.",
+      "hypotheses": "The sign is allowed to vary with the summation index and is independent of the input weights.",
+      "nonvacuity": "Using f(3) nonzero lets the n=3, k=1 check distinguish the two signs.",
+      "quantifiers": "The parity factor is attached to every term in the second recurrence.",
+      "scope_and_credit": "The parity factor is displayed in the original conjectured formula and the PARI column calculation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9aae91fe8cd09e985cec9fc3c0f6c9223ede892f6a11fa463f72a9cd0ccb0caa",
+  "repository": "lean4human/L4H-20261227-130911-04CF-IntegerWeightedTriangleRecurrences",
+  "reviewer_operation": "site-review-xjCa1oynJoHHiox7WgVJtKzHPkXlffWFLNNQtdXHcok",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed first display supplies the descending-row assumption and the unit diagonal. The second display asserts the ascending-column conclusion for the same arbitrary weights and triangle. The author's comment fixes the lower bound of one. A total Lean array represents the source exactly by guarding all uses, and any triangular array can be extended outside the guarded index set.",
+  "source_digest": "1bd248e402d9cf211834eca93c782919efcd1a3815890d81f2573478d7a62ccb",
+  "target_id": "proposition"
+}
