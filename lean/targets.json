@@ -9,5 +9,33 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20261227-130911-04CF-IntegerWeightedTriangleRecurrences",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "24324fd123d917303d8af4091ef2228aefa54b7f42eb6e050cab43eeeca54284",
+      "source": {
+        "revision": "d25a37c32dcab41e845f8fec60dff0f3823aa1c4",
+        "path": "README.md",
+        "sha256": "1bd248e402d9cf211834eca93c782919efcd1a3815890d81f2573478d7a62ccb",
+        "authors": [
+          "user231922"
+        ],
+        "locator": "MathOverflow question 488560, first revision, the opening list and both displays through the repeated diagonal value. Comment 1274033 confirms the triangular range.",
+        "prior_credit": "user231922 proposed the conjecture and supplied the PARI program. Nulhomologous asked for the index range. The author confirmed that the array is triangular with positive row and column indices."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $f$ be any integer-valued function on the positive integers. Define $T(n,k)$ for integers $1\\le k\\le n$ by $T(n,n)=1$ and, when $k<n$,\n$$T(n,k)=\\sum_{j=2}^{n-k+1}f(j)\\binom{-k}{j}T(n,k+j-1).$$\nHere $\\binom{-k}{j}=(-1)^j\\binom{k+j-1}{j}$.\nIs it true that for every $1\\le k<n$ the same array satisfies\n$$T(n,k)=\\sum_{j=2}^{n-k+1} f(j)\\binom{n}{j}T(n-j+1,k)(-1)^j.$$",
+          "title": "Two recurrences for a triangle with arbitrary integer weights",
+          "value": "The first sum runs along one row and uses a negative upper index. The proposed sum runs up one column and uses the row number as the upper index. Do the two rules agree for every choice of integer weights?"
+        },
+        "zh": {
+          "statement": "任取正整数集上的整值函数 $f$。对整数 $1\\le k\\le n$ 定义 $T(n,k)$。取 $T(n,n)=1$，当 $k<n$ 时令\n$$T(n,k)=\\sum_{j=2}^{n-k+1}f(j)\\binom{-k}{j}T(n,k+j-1).$$\n其中 $\\binom{-k}{j}=(-1)^j\\binom{k+j-1}{j}$。\n是否对所有 $1\\le k<n$，同一数组都满足下式？\n$$T(n,k)=\\sum_{j=2}^{n-k+1} f(j)\\binom{n}{j}T(n-j+1,k)(-1)^j.$$",
+          "title": "任意整数权重下三角数组的两种二项式递推",
+          "value": "第一种求和沿同一行进行，二项式系数的上标为负数。第二种沿同一列向上求和，上标为行号。任意选取整数权重时，两条规则都给出相同的值吗？"
+        }
+      }
+    }
+  }
 }
